@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аудит DrakonMotors.ru + Коммерческое предложение | Июль 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .bg-mesh {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            background: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+            animation: mesh 20s ease infinite;
+        }
+        @keyframes mesh {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+        header {
+            background: var(--card-bg); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+            padding: 60px 40px; margin-bottom: 40px; position: relative; overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        header::before {
+            content: ''; position: absolute; top: -50%; right: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.1); } }
+
+        .header-content { position: relative; z-index: 1; }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, #fff 0%, var(--accent) 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 20px; line-height: 1.2;
+        }
+        .subtitle { font-size: 1.25rem; color: var(--text-muted); max-width: 600px; }
+        .meta-info { display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+        .meta-tag {
+            background: rgba(99, 102, 241, 0.2); border: 1px solid var(--primary);
+            padding: 8px 16px; border-radius: 12px; font-size: 0.875rem; font-weight: 600; color: var(--primary);
+        }
+
+        .section {
+            background: var(--card-bg); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 24px;
+            padding: 40px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; margin-bottom: 25px; display: flex; align-items: center; gap: 15px; }
+        h2 .icon { font-size: 2.5rem; }
+        h3 { font-size: 1.5rem; margin: 30px 0 15px; color: var(--accent); }
+        p { margin-bottom: 15px; color: var(--text); }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(99, 102, 241, 0.3) 0%, rgba(236, 72, 153, 0.3) 100%);
+            padding: 20px; border-radius: 16px; border-left: 4px solid var(--primary); margin: 20px 0;
+        }
+
+        .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 30px 0; }
+        .score-card {
+            background: rgba(15, 23, 42, 0.6); border-radius: 20px; padding: 30px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1); position: relative; overflow: hidden;
+        }
+        .score-card::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        .score-value {
+            font-size: 4rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+        }
+        .score-label { font-size: 1.1rem; color: var(--text-muted); margin-top: 10px; }
+
+        .problem-solution { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0; }
+        @media (max-width: 768px) { .problem-solution { grid-template-columns: 1fr; } }
+        .problem, .solution { padding: 25px; border-radius: 16px; }
+        .problem { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); }
+        .solution { background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success); }
+        .problem h4, .solution h4 { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; font-size: 1.2rem; }
+        .problem h4 { color: var(--danger); } .solution h4 { color: var(--success); }
+
+        ul { list-style: none; padding-left: 0; }
+        ul li { padding: 10px 0; padding-left: 35px; position: relative; }
+        ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-weight: bold; }
+
+        .chart-container { position: relative; height: 400px; margin: 40px 0; background: rgba(15, 23, 42, 0.4); border-radius: 16px; padding: 20px; }
+
+        .roadmap { position: relative; padding-left: 40px; }
+        .roadmap::before {
+            content: ''; position: absolute; left: 15px; top: 0; bottom: 0; width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary), var(--accent)); border-radius: 3px;
+        }
+        .roadmap-item {
+            position: relative; margin-bottom: 40px; background: rgba(15, 23, 42, 0.4);
+            padding: 25px; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .roadmap-item::before {
+            content: ''; position: absolute; left: -33px; top: 30px; width: 20px; height: 20px;
+            background: var(--primary); border-radius: 50%; border: 4px solid var(--dark); box-shadow: 0 0 0 3px var(--primary);
+        }
+        .roadmap-time {
+            display: inline-block; background: var(--primary); color: white; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.75rem; font-weight: 700; margin-bottom: 10px;
+        }
+
+        /* --- Стили для блока Коммерческого Предложения --- */
+        .offer-section {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--darker), var(--darker)) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--secondary), var(--accent)) border-box;
+            position: relative; overflow: hidden;
+        }
+        .offer-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 60%);
+            pointer-events: none;
+        }
+        .offer-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 30px; }
+        .offer-price {
+            font-size: 3.5rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1;
+        }
+        .offer-price span { font-size: 1.2rem; color: var(--text-muted); -webkit-text-fill-color: var(--text-muted); display: block; font-weight: 400; }
+        .offer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        @media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr; } }
+        
+        .offer-block { background: rgba(15, 23, 42, 0.6); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .offer-block h3 { margin-top: 0; color: var(--text); display: flex; align-items: center; gap: 10px; }
+        .offer-list li { padding: 12px 0; padding-left: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .offer-list li:last-child { border-bottom: none; }
+        .offer-list li::before { content: '✓'; position: absolute; left: 10px; color: var(--success); font-weight: bold; font-size: 1.2rem; }
+        
+        .hole-item { display: flex; gap: 15px; margin-bottom: 20px; align-items: flex-start; }
+        .hole-icon { font-size: 1.5rem; min-width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: rgba(239, 68, 68, 0.2); border-radius: 10px; }
+        .hole-text strong { color: var(--warning); display: block; margin-bottom: 5px; }
+        .hole-text p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+
+        .cta-button {
+            display: inline-block; background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; padding: 16px 32px; border-radius: 12px; text-decoration: none;
+            font-weight: 700; margin-top: 20px; transition: all 0.3s ease; border: none;
+            cursor: pointer; font-size: 1rem; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6); }
+
+        .personal-note {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+            border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 20px; padding: 30px; margin-top: 40px; font-style: italic;
+        }
+        .personal-note strong { color: var(--accent); display: block; margin-bottom: 10px; font-style: normal; }
+
+        footer { text-align: center; padding: 40px; color: var(--text-muted); border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 60px; }
+
+        .fade-in { opacity: 0; transform: translateY(30px); animation: fadeIn 0.8s ease forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="bg-mesh"></div>
+    <div class="container">
+        
+        <header class="fade-in">
+            <div class="header-content">
+                <h1>Аудит DrakonMotors.ru + План роста</h1>
+                <p class="subtitle">Разбор полетов по твоему магазину автозапчастей. Без воды, только конкретика, найденные дыры и готовое решение, как их закрыть.</p>
+                <div class="meta-info">
+                    <span class="meta-tag"> Июль 2026</span>
+                    <span class="meta-tag">🌐 drakonmotors.ru</span>
+                    <span class="meta-tag">📍 Калининград</span>
+                    <span class="meta-tag"> Автозапчасти</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="section fade-in delay-1">
+            <h2><span class="icon"></span> Общая картина</h2>
+            <p>Слушай, я покопалась в твоем сайте основательно. В целом — <strong>неплохо для старта</strong>, но есть моменты, которые просто кричат «исправь меня!». Сайт работает на CRM Склад — это коробочное решение, которое дает базу, но сильно режет возможности для роста.</p>
+            <div class="highlight">
+                <strong>💡 Мое первое впечатление:</strong><br>
+                Сайт выглядит как типичный магазин на шаблонной CMS. Функционал есть, но души нет. Пользователю неудобно, поисковики не любят, конверсия хромает. Но хорошая новость — всё это можно исправить без полной перестройки!
+            </div>
+            <div class="score-grid">
+                <div class="score-card"><div class="score-value">46</div><div class="score-label">PageSpeed Mobile</div></div>
+                <div class="score-card"><div class="score-value" style="background: linear-gradient(135deg, #f59e0b, #ef4444); -webkit-background-clip: text;">36.2с</div><div class="score-label">LCP (загрузка)</div></div>
+                <div class="score-card"><div class="score-value" style="background: linear-gradient(135deg, #10b981, #06b6d4); -webkit-background-clip: text;">✓</div><div class="score-label">SSL & Структура</div></div>
+            </div>
+        </section>
+
+        <section class="section fade-in delay-2">
+            <h2><span class="icon"></span> Техническая часть (здесь боль)</h2>
+            <h3>Скорость загрузки — это катастрофа</h3>
+            <p>Чувак, твой сайт загружается <strong>36.2 секунды</strong> на мобильных! Это в 14 раз медленнее нормы. Человек кликает на ссылку и идет заваривать кофе, пока ждет твою страницу. 😅</p>
+            <div class="chart-container"><canvas id="speedChart"></canvas></div>
+            <div class="problem-solution">
+                <div class="problem">
+                    <h4>❌ Что не так</h4>
+                    <ul><li>Главный баннер весит 1.46 МБ (PNG!)</li><li>jQuery 2014 года (версия 1.11.3)</li><li>Нет кэширования вообще</li></ul>
+                </div>
+                <div class="solution">
+                    <h4>✅ Как исправить</h4>
+                    <ul><li>Конвертировать баннер в WebP (будет ~80 КБ)</li><li>Добавить fetchpriority="high"</li><li>Настроить кэш на 30 дней</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="section fade-in delay-3">
+            <h2><span class="icon"></span> SEO и SMM — где теряешь трафик</h2>
+            <p>По SEO у тебя ситуация такая: база есть, но без изюминки. Мета-теги шаблонные, а в группе ВКонтакте описание — это просто сухой список брендов. Это же упущенная возможность!</p>
+            <div class="chart-container"><canvas id="seoChart"></canvas></div>
+            <div class="highlight" style="background: linear-gradient(120deg, rgba(236, 72, 153, 0.2) 0%, rgba(99, 102, 241, 0.2) 100%);">
+                <strong>📝 Как должно выглядеть описание в ВК:</strong><br><br>
+                🚗 <strong>Дракон Моторс</strong> — автозапчасти для корейских и китайских авто<br>
+                ✅ Оригинал и аналоги | Доставка по РФ | Гарантия<br>
+                📦 Подбор по VIN за 15 минут<br>
+                📲 WhatsApp: +7 (911) 300-20-90
+            </div>
+        </section>
+
+        <!-- КОММЕРЧЕСКОЕ ПРЕДЛОЖЕНИЕ -->
+        <section class="section offer-section fade-in">
+            <div class="offer-header">
+                <div>
+                    <h2 style="margin-bottom: 10px;"><span class="icon">🚀</span> Комплексное решение</h2>
+                    <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 600px;">Всё, что нужно для роста, в одном пакете.</p>
+                </div>
+                <div class="offer-price">$550 <span>Фикс за весь пакет</span></div>
+            </div>
+
+            <div class="offer-grid">
+                <!-- Блок 1: Что входит -->
+                <div class="offer-block">
+                    <h3>📦 Что входит в услугу</h3>
+                    <ul class="offer-list">
+                        <li><strong>SMM и Контент-мейкинг:</strong> Полная упаковка группы ВК (структура, меню, обложки), написание продающих постов и SEO-описаний для товаров.</li>
+                        <li><strong>Технический буст сайта:</strong> Аудит и готовое ТЗ для программиста, чтобы картинки на ПК и мобильных перестали грузиться по 10 секунд (WebP, кэш, lazy-load).</li>
+                        <li><strong>Внедрение поиска по VIN:</strong> Реализация киллер-фичи для автомагазина прямо на сайте (если её еще нет).</li>
+                        <li><strong>Создание Telegram-канала + Max:</strong> Настройка и упаковка новых площадок для прогрева и продаж.</li>
+                        <li><strong>Разработка ботов:</strong> Создание ТГ-бота и бота для Max для автоматического приема заявок, подбора по VIN и ответов на частые вопросы.</li>
+                    </ul>
+                </div>
+
+                <!-- Блок 2: Какие дыры закроет -->
+                <div class="offer-block">
+                    <h3>🕳️ Какие дыры в бизнесе это закроет</h3>
+                    
+                    <div class="hole-item">
+                        <div class="hole-icon">💸</div>
+                        <div class="hole-text">
+                            <strong>Дыра "Слив платного и органического трафика"</strong>
+                            <p>Клиенты заходят, видят, что картинки грузятся вечность, и уходят к конкурентам. Мы ускорим сайт и вернем эти 30-40% потерянных лидов.</p>
+                        </div>
+                    </div>
+
+                    <div class="hole-item">
+                        <div class="hole-icon">🤷‍♂️</div>
+                        <div class="hole-text">
+                            <strong>Дыра "Нет доверия и прогрева"</strong>
+                            <p>Пустая или кривая группа ВК не продает. Мы сделаем из неё витрину, которая вызывает доверие и закрывает возражения до звонка менеджеру.</p>
+                        </div>
+                    </div>
+
+                    <div class="hole-item">
+                        <div class="hole-icon"></div>
+                        <div class="hole-text">
+                            <strong>Дыра "Сложный путь клиента"</strong>
+                            <p>Клиенту лень искать деталь по каталогу. Поиск по VIN и боты позволят ему скинуть код в Telegram и получить ответ за 2 секунды. Конверсия в заявку вырастет кратно.</p>
+                        </div>
+                    </div>
+
+                    <div class="hole-item">
+                        <div class="hole-icon">🤖</div>
+                        <div class="hole-text">
+                            <strong>Дыра "Рутина съедает менеджеров"</strong>
+                            <p>Боты возьмут на себя первичные вопросы ("есть в наличии?", "как доставить?"), освободив время продавцов для реальных звонков и дожимов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="cta-button" onclick="window.print()">📥 Скачать  в PDF</button>
+            </div>
+        </section>
+
+        <section class="personal-note fade-in">
+            <strong> Личное мнение:</strong>
+            «Слушай, у тебя нормальный бизнес, но сайт и соцсети его не отражают. Ты теряешь клиентов не потому что плохие запчасти, а потому что людям неудобно. За $550 мы не просто "поправим картинки", мы выстроим систему, которая будет сама собирать и греть лиды. Не гонись за идеалом, давай сначала закроем базу, а потом уже будем масштабироваться. Жду апрува от директора! 💪»
+        </section>
+
+        <footer>
+            <p>Отчет подготовлен: 24 июля 2026 г.</p>
+            <p style="margin-top: 10px; font-size: 0.875rem;">Сделано с 🔥 для DrakonMotors</p>
+        </footer>
+    </div>
+
+    <script>
+        const speedCtx = document.getElementById('speedChart').getContext('2d');
+        new Chart(speedCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Текущий LCP', 'Норма Google', 'LCP после оптимизации'],
+                datasets: [{
+                    label: 'Время загрузки (секунды)',
+                    data: [36.2, 2.5, 1.8],
+                    backgroundColor: ['rgba(239, 68, 68, 0.8)', 'rgba(16, 185, 129, 0.8)', 'rgba(6, 182, 212, 0.8)'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#e2e8f0' } }, title: { display: true, text: 'Сравнение скорости загрузки', color: '#e2e8f0', font: { size: 18 } } },
+                scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } }, x: { ticks: { color: '#94a3b8' }, grid: { display: false } } }
+            }
+        });
+
+        const seoCtx = document.getElementById('seoChart').getContext('2d');
+        new Chart(seoCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Мета-теги', 'Скорость', 'Контент', 'Ссылки', 'Микроразметка', 'Mobile'],
+                datasets: [{
+                    label: 'Текущее состояние', data: [4, 2, 5, 6, 3, 4],
+                    borderColor: 'rgba(239, 68, 68, 1)', backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                }, {
+                    label: 'Потенциал после внедрения', data: [9, 9, 8, 7, 9, 9],
+                    borderColor: 'rgba(16, 185, 129, 1)', backgroundColor: 'rgba(16, 185, 129, 0.2)',
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { labels: { color: '#e2e8f0' } }, title: { display: true, text: 'SEO и SMM параметры (из 10)', color: '#e2e8f0', font: { size: 18 } } },
+                scales: { r: { angleLines: { color: 'rgba(255,255,255,0.2)' }, grid: { color: 'rgba(255,255,255,0.1)' }, pointLabels: { color: '#e2e8f0' }, ticks: { color: '#94a3b8', backdropColor: 'transparent' } } }
+            }
+        });
+    </script>
+</body>
+</html>
